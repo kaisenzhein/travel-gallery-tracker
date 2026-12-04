@@ -1,0 +1,98 @@
+// Original short descriptions; photo credits are preserved on every destination.
+export const destinations = [{
+  id: 1,
+  name: 'Railay Beach',
+  province: 'Krabi',
+  region: 'Southern',
+  category_id: 1,
+  featured: true,
+  description: 'Limestone cliffs, long-tail boats, and a shoreline made for slowing down. Railay brings the unmistakable beauty of the Andaman coast into one memorable place.',
+  highlights: ['Limestone cliffs along the shore', 'Traditional long-tail boats', 'Time by the Andaman Sea'],
+  image_url: 'https://images.unsplash.com/photo-1510382127519-574b08498dc0?auto=format&fit=crop&w=1400&q=85',
+  image_credit: 'Evan Krause / Unsplash',
+  image_source: 'https://unsplash.com/photos/boats-docked-on-seashore-during-daytime-PKzQE6GZ_pA'
+}, {
+  id: 2,
+  name: 'Chiang Mai',
+  province: 'Chiang Mai',
+  region: 'Northern',
+  category_id: 2,
+  featured: true,
+  description: 'Temple courtyards and quiet corners reveal a different rhythm of Thailand. Take your time exploring Chiang Mai’s architecture, local streets, and northern character.',
+  highlights: ['Traditional temple architecture', 'A slower walk through the old city', 'Northern Thai culture'],
+  image_url: 'https://images.unsplash.com/photo-1678916022050-6063137a5d5a?auto=format&fit=crop&w=1400&q=85',
+  image_credit: 'Jochen van Wylick / Unsplash',
+  image_source: 'https://unsplash.com/photos/a-large-building-with-a-tall-tower-next-to-a-lush-green-field-hUnZgYC9UCs'
+}, {
+  id: 3,
+  name: 'Wat Arun',
+  province: 'Bangkok',
+  region: 'Central',
+  category_id: 2,
+  featured: true,
+  description: 'A riverside landmark with intricate towers rising above the Chao Phraya. Explore the details of the Temple of Dawn and enjoy a different view of Bangkok from the water’s edge.',
+  highlights: ['Decorative temple towers', 'Views across the Chao Phraya River', 'A moment of calm in Bangkok'],
+  image_url: 'https://images.unsplash.com/photo-1736128023093-9a2d76b20cf2?auto=format&fit=crop&w=1400&q=85',
+  image_credit: 'Vasant Jain / Unsplash',
+  image_source: 'https://unsplash.com/photos/two-boats-floating-on-the-water-in-front-of-a-tall-building-M5EYTUbmMgc'
+}, {
+  id: 4,
+  name: 'Khao Sok',
+  province: 'Surat Thani',
+  region: 'Southern',
+  category_id: 3,
+  featured: false,
+  description: 'A landscape of green water, forest, and dramatic limestone peaks. The lake scenery of Khao Sok is an invitation to leave the rush behind and notice the natural world.',
+  highlights: ['Limestone peaks above the lake', 'Rainforest scenery', 'Wide-open views across the water'],
+  image_url: 'https://images.unsplash.com/photo-1772629275089-c35bfe27a384?auto=format&fit=crop&w=1400&q=85',
+  image_credit: 'Tomasz Kotarski / Unsplash',
+  image_source: 'https://unsplash.com/photos/jagged-limestone-mountains-rise-from-a-calm-turquoise-lake-sXZI-wSFVYU'
+}, {
+  id: 5,
+  name: 'Ayutthaya',
+  province: 'Phra Nakhon Si Ayutthaya',
+  region: 'Central',
+  category_id: 2,
+  featured: false,
+  description: 'Ancient brick towers and temple ruins tell the story of a former capital. Explore Ayutthaya’s historic landscapes and the distinctive architecture of Wat Chaiwatthanaram.',
+  highlights: ['Historic temple ruins', 'Wat Chaiwatthanaram architecture', 'A window into Thailand’s past'],
+  image_url: 'https://images.unsplash.com/photo-1768746375147-25ab4b8a7fb8?auto=format&fit=crop&w=1400&q=85',
+  image_credit: 'Rowan Heuvel / Unsplash',
+  image_source: 'https://unsplash.com/photos/ancient-buddhist-temple-ruins-against-a-pale-sky-4-ypaeWdmos'
+}, {
+  id: 6,
+  name: 'Phi Phi Islands',
+  province: 'Krabi',
+  region: 'Southern',
+  category_id: 1,
+  featured: false,
+  description: 'Turquoise water meets towering island cliffs in the Andaman Sea. The Phi Phi Islands offer coastal scenery that deserves a place in your travel collection.',
+  highlights: ['Turquoise island waters', 'Dramatic coastal cliffs', 'Andaman Sea scenery'],
+  image_url: 'https://images.unsplash.com/photo-1586302836983-d1efb5eee221?auto=format&fit=crop&w=1400&q=85',
+  image_credit: 'Miltiadis Fragkidis / Unsplash',
+  image_source: 'https://unsplash.com/photos/aerial-view-of-green-and-brown-island-during-daytime-2Fbn7JWAZkc'
+}, {
+  id: 7,
+  name: 'Phuket Old Town',
+  province: 'Phuket',
+  region: 'Southern',
+  category_id: 4,
+  featured: false,
+  description: 'Colourful streets and distinctive old-town buildings show another side of Phuket. Wander slowly, look up at the facades, and collect the little details along the way.',
+  highlights: ['Colourful streetscapes', 'Old-town architecture', 'Local shops and street life'],
+  image_url: 'https://images.unsplash.com/photo-1740848039995-5296b28b7605?auto=format&fit=crop&w=1400&q=85',
+  image_credit: 'Sam / Unsplash',
+  image_source: 'https://unsplash.com/photos/busy-street-scene-in-a-vibrant-asian-city-T6jgRd_WfOk'
+}, {
+  id: 8,
+  name: 'Doi Inthanon',
+  province: 'Chiang Mai',
+  region: 'Northern',
+  category_id: 3,
+  featured: false,
+  description: 'Mountain scenery and striking pagodas create a memorable northern escape. Doi Inthanon offers a fresh perspective on Thailand beyond its beaches and busy cities.',
+  highlights: ['Northern mountain scenery', 'Pagodas overlooking the hills', 'Space to pause and take in the view'],
+  image_url: 'https://images.unsplash.com/photo-1512553840337-276c0d80a43a?auto=format&fit=crop&w=1400&q=85',
+  image_credit: 'Bharath Mohan / Unsplash',
+  image_source: 'https://unsplash.com/photos/birds-eye-photography-of-two-monuments-during-golden-hour-JHZye99eeaU'
+}];

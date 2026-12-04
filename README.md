@@ -1,4 +1,4 @@
-# Travel Gallery Tracker - Thailand
+# Travel Gallery Tracker — Thailand
 
 A CSC350 school project built with **Next.js, React, JavaScript, CSS, MySQL, and SQL**. Browse Thai destinations, keep a travel wish list, mark places as visited, and manage destination records through a protected admin page.
 
@@ -79,7 +79,7 @@ The default database name is `travel_gallery_tracker`. If you change it, update 
 | Database structure | SQL | `sql/schema.sql` |
 | Sample destinations | JavaScript / SQL | `data/destinations.js`, `sql/seed.sql` |
 
-**Example flow:** a user clicks Save to My Trips  React sends a PUT request  the API validates the data  MySQL inserts or updates the record  the API returns JSON  React updates the screen.
+**Example flow:** a user clicks Save to My Trips → React sends a PUT request → the API validates the data → MySQL inserts or updates the record → the API returns JSON → React updates the screen.
 
 All SQL values supplied by visitors or admins use parameterized queries. Destination deletion also deletes related travel records through a foreign key with `ON DELETE CASCADE`.
 
@@ -119,7 +119,7 @@ Private notes in My Trips are stored separately and are never copied into public
 | PUT | `/api/destinations/:id` | Update a destination | Admin |
 | DELETE | `/api/destinations/:id` | Delete a destination | Admin |
 | PUT | `/api/trips/:id` | Save status, date, and notes | Current visitor |
-| DELETE | `/api/trips/:id` | Remove from current visitor's list | Current visitor |
+| DELETE | `/api/trips/:id` | Remove from current visitor’s list | Current visitor |
 | GET | `/api/destinations/:id/reviews` | Read public experiences | Everyone |
 | POST | `/api/destinations/:id/reviews` | Publish one experience | Current visitor |
 | PUT | `/api/reviews/:id` | Edit an experience | Original visitor |
@@ -132,7 +132,7 @@ See `docs/API_EXAMPLES.md` for Postman examples and `docs/PROJECT_GUIDE.md` for 
 
 ## Photos
 
-The initial photos load from Unsplash, so an internet connection is needed to see them. Each destination includes its photographer and original source link. A local fallback image is shown if a photo cannot load. The Photo Credits page lists the bundled sample collection's sources; admin-added records show their own credit on the destination detail page.
+The initial photos load from Unsplash, so an internet connection is needed to see them. Each destination includes its photographer and original source link. A local fallback image is shown if a photo cannot load. The Photo Credits page lists the bundled sample collection’s sources; admin-added records show their own credit on the destination detail page.
 
 To use a photo without an external image connection, put a JPG/PNG/WebP file in `public/images`, then set the destination photo URL to `/images/your-photo.jpg`. Use photos you own or have permission to use.
 
@@ -158,7 +158,7 @@ Your XAMPP database is local and cannot be reached from Vercel. Use a hosted MyS
 6. Use a strong private admin password and a random session secret of at least 32 characters. You can generate a secret with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`.
 7. Deploy. If same-origin form checks need an explicit production origin, set `APP_URL` to the full HTTPS site URL with no trailing slash, then redeploy.
 
-No online deployment or hosted database is included in this ZIP. Hosting credentials must be configured in your own deployment environment.
+Hosting credentials are not included in the repository. Configure them in your local `.env.local` and in Vercel's project environment variables. Never commit the real environment file.
 
 ## Troubleshooting
 
@@ -173,4 +173,3 @@ No online deployment or hosted database is included in this ZIP. Hosting credent
 | Port 3000 is busy | Use the alternative Local URL printed by Next.js, or stop the other development server. |
 | Cannot find Node.js/npm | Install Node.js, close VS Code, and open it again. |
 | Local MySQL works but deployed app fails | A deployed site needs a reachable hosted database, correct credentials, and provider TLS settings. |
-
