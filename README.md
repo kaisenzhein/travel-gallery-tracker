@@ -4,6 +4,8 @@ A CSC350 school project built with **Next.js, React, JavaScript, CSS, MySQL, and
 
 ## Presentation and code navigation
 
+The community upgrade adds private destination requests with admin approval and up to three public memory photos per review. See [Community features and code map](docs/COMMUNITY_FEATURES.md) for the workflow, file locations and database migration.
+
 Open **TravelGalleryTracker.code-workspace** in VS Code. Source files use descriptive names, short explanations, and separate components for the admin login, table, form, and delete dialog. CSS has numbered sections to help you find the design rules.
 
 - **[CODE_MAP.md](docs/CODE_MAP.md):** exact files and function names for each feature, the CRUD API map, and a click-to-database walkthrough.

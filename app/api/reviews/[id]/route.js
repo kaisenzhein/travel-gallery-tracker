@@ -1,8 +1,10 @@
-import { getPool } from '@/lib/db';
+import { getPool, transaction } from '@/lib/db';
 import { visitor, isAdmin } from '@/lib/auth';
 import { json, readJson, sameOrigin, apiError } from '@/lib/http';
 import { positiveId } from '@/lib/validation';
 import { validateReview } from '@/lib/reviews';
+import { prepareReviewPhotos, saveReviewPhotos } from '@/lib/review-photos';
+import { MAX_REVIEW_BODY_BYTES } from '@/lib/photo-limits';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,13 +14,23 @@ export async function PUT(request, context) {
     sameOrigin(request);
     const reviewId = positiveId((await context.params).id, 'review');
     const identity = visitor(request);
-    const data = validateReview(await readJson(request));
-    const [result] = await getPool().execute(
+    const body = await readJson(request, MAX_REVIEW_BODY_BYTES);
+    const data = validateReview(body);
+    const [owned] = await getPool().execute('SELECT id FROM destination_reviews WHERE id = ? AND visitor_id = ?', [reviewId, identity.id]);
+    if (!owned.length) return json({ error: 'This review is unavailable or belongs to another visitor.' }, 404);
+    const photos = await prepareReviewPhotos(body.photos);
+    const updated = await transaction(async connection => {
+      const [rows] = await connection.execute('SELECT id FROM destination_reviews WHERE id = ? AND visitor_id = ? FOR UPDATE', [reviewId, identity.id]);
+      if (!rows.length) return false;
+      await connection.execute(
       `UPDATE destination_reviews SET display_name = ?, rating = ?, comment = ?
        WHERE id = ? AND visitor_id = ?`,
       [data.display_name, data.rating, data.comment, reviewId, identity.id],
-    );
-    if (!result.affectedRows) {
+      );
+      await saveReviewPhotos(connection, reviewId, photos);
+      return true;
+    });
+    if (!updated) {
       return json({ error: 'This review is unavailable or belongs to another visitor.' }, 404);
     }
     return json({ message: 'Your public experience was updated.' });

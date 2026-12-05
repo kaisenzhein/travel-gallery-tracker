@@ -22,6 +22,12 @@ export default function ReviewCard({ review, onEdit, onDelete, busy }) {
         </div>
       )}
       <p className="review-comment">{review.comment}</p>
+      {!!review.photos?.length && <div className="memory-photos">
+        {review.photos.map((photo, index) => <a href={photo.url} target="_blank" rel="noopener noreferrer" key={photo.id}
+          aria-label={`Open memory photo ${index + 1} by ${review.display_name}`}>
+          <img src={photo.url} alt={`Travel memory ${index + 1} shared by ${review.display_name}`} loading="lazy" />
+        </a>)}
+      </div>}
       {(review.is_owner || review.can_delete) && (
         <div className="review-actions">
           {review.is_owner && (

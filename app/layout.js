@@ -1,5 +1,6 @@
 import './globals.css';
 import './reviews.css';
+import './community.css';
 import Shell from '@/components/Shell';
 
 export const metadata = {

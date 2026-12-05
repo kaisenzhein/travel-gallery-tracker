@@ -7,6 +7,7 @@ import AdminLogin from './admin/AdminLogin';
 import DestinationTable from './admin/DestinationTable';
 import DestinationForm from './admin/DestinationForm';
 import DeleteDestinationDialog from './admin/DeleteDestinationDialog';
+import RequestQueue from './admin/RequestQueue';
 import { apiRequest } from '@/lib/api-client';
 
 // Coordinates admin actions. Form fields and table markup have their own files.
@@ -22,6 +23,7 @@ export default function Admin() {
   // null: closed; 'new': create; an object: edit that destination.
   const [editingDestination, setEditingDestination] = useState(null);
   const [deletingDestination, setDeletingDestination] = useState(null);
+  const [requestRevision, setRequestRevision] = useState(0);
   const clearToast = useCallback(() => setToast(''), []);
 
   const loadDestinations = useCallback(async () => {
@@ -65,13 +67,14 @@ export default function Admin() {
 
   // Create uses POST; edit uses PUT. The API checks admin permission again.
   async function handleSaveDestination(form) {
-    const isNew = editingDestination === 'new';
+    const isNew = editingDestination === 'new' || !!editingDestination.request_id;
     const endpoint = isNew ? '/api/destinations' : `/api/destinations/${editingDestination.id}`;
     await apiRequest(endpoint, {
       method: isNew ? 'POST' : 'PUT',
       body: JSON.stringify(form),
     });
     setEditingDestination(null);
+    setRequestRevision(current => current + 1);
     await loadDestinations();
     setToast(isNew ? 'Destination added.' : 'Destination updated.');
   }
@@ -129,6 +132,11 @@ export default function Admin() {
         <DestinationTable destinations={visibleDestinations} onEdit={setEditingDestination}
           onDelete={setDeletingDestination} />
       )}
+      <RequestQueue revision={requestRevision} onApprove={request => setEditingDestination({
+        request_id: request.id, name: request.name, province: request.province, region: request.region,
+        description: request.reason, category_id: categories[0]?.id || 1, image_url: '', image_credit: '',
+        image_source: '', highlights: [], featured: false,
+      })} />
       {editingDestination !== null && (
         <DestinationForm destination={editingDestination === 'new' ? null : editingDestination}
           categories={categories} onSave={handleSaveDestination} onClose={() => setEditingDestination(null)} />

@@ -23,6 +23,8 @@ async function setupDatabase() {
   try {
     const schemaFile = await readFile(new URL('../sql/schema.sql', import.meta.url), 'utf8');
     await connection.query(schemaFile.replaceAll('travel_gallery_tracker', databaseName));
+    const communitySchema = await readFile(new URL('../sql/community-upgrade.sql', import.meta.url), 'utf8');
+    await connection.query(communitySchema);
     const [[count]] = await connection.query('SELECT COUNT(*) AS total FROM destinations');
 
     // Seed only an empty collection, so running setup again keeps the user's edits.

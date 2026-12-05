@@ -64,7 +64,7 @@ export default function DestinationForm({ destination, categories, onSave, onClo
       <div className="dialog-heading">
         <div>
           <span className="eyebrow">DESTINATION DETAILS</span>
-          <h2 id="destination-form-title">{destination ? 'Edit destination' : 'Add a new place'}</h2>
+          <h2 id="destination-form-title">{destination?.request_id ? 'Approve a suggested place' : destination ? 'Edit destination' : 'Add a new place'}</h2>
         </div>
         <button className="icon-button" onClick={onClose} disabled={saving} aria-label="Close destination form">
           <Icon name="close" />

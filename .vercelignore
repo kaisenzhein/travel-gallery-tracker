@@ -2,6 +2,7 @@
 .git/
 node_modules/
 .next/
+.next-*/
 .runtime/
 outputs/
 *.log

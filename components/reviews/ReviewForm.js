@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import MemoryPhotos from './MemoryPhotos';
 
 export default function ReviewForm({ review, destinationName, onSubmit, onCancel }) {
   const [displayName, setDisplayName] = useState(review?.display_name || '');
@@ -8,9 +9,12 @@ export default function ReviewForm({ review, destinationName, onSubmit, onCancel
   const [comment, setComment] = useState(review?.comment || '');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  const [photos, setPhotos] = useState(review?.photos || []);
+  const [preparing, setPreparing] = useState(false);
 
   async function handleSubmit(event) {
     event.preventDefault();
+    if (preparing || saving) return;
     setSaving(true);
     setError('');
     try {
@@ -18,6 +22,7 @@ export default function ReviewForm({ review, destinationName, onSubmit, onCancel
         display_name: displayName,
         rating: rating === '' ? null : Number(rating),
         comment,
+        photos: photos.map(photo => photo.id ? { id: photo.id } : { data: photo.data }),
       }, review?.id);
     } catch (error) {
       setError(error.message);
@@ -30,7 +35,7 @@ export default function ReviewForm({ review, destinationName, onSubmit, onCancel
     <form className="review-form" onSubmit={handleSubmit} aria-labelledby="review-form-heading">
       <span className="eyebrow">A MEMORY WORTH SHARING</span>
       <h3 id="review-form-heading">{review ? 'Edit your experience' : 'Tell your story'}</h3>
-      <p className="review-public-notice">Your name, writing, and rating will be visible to everyone viewing {destinationName}.</p>
+      <p className="review-public-notice">Your name, writing, rating and photos will be visible to everyone viewing {destinationName}.</p>
       <label className="form-field">
         Display name or nickname
         <input required minLength={2} maxLength={60} value={displayName} disabled={saving}
@@ -54,12 +59,13 @@ export default function ReviewForm({ review, destinationName, onSubmit, onCancel
           placeholder="A moment you remember, something you enjoyed, or a tip for another traveller..." />
         <small>{comment.length} / 2,000 characters</small>
       </label>
+      <MemoryPhotos photos={photos} onChange={setPhotos} disabled={saving} onPreparing={setPreparing} />
       {error && <p className="form-error" role="alert">{error}</p>}
       <div className="review-form-actions">
-        <button className="button primary" disabled={saving}>
+        <button className="button primary" disabled={saving || preparing}>
           {saving ? 'Publishing...' : review ? 'Update public post' : 'Publish experience'}
         </button>
-        {review && <button type="button" className="button subtle" onClick={onCancel} disabled={saving}>Cancel edit</button>}
+        {review && <button type="button" className="button subtle" onClick={onCancel} disabled={saving || preparing}>Cancel edit</button>}
       </div>
       <span className="browser-note">One post per destination in this browser. You can edit or delete it here later.</span>
     </form>

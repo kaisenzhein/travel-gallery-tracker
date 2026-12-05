@@ -19,6 +19,7 @@ export default function Shell({ children }) {
             <span>Travel Gallery<span className="brand-sub">T R A C K E R</span></span>
           </Link>
           <nav className="main-nav" aria-label="Main navigation">
+            <Link className={pathname === '/requests' ? 'active' : ''} href="/requests">Suggest a place</Link>
             <Link className={isDiscoverPage ? 'active' : ''} href="/">Discover</Link>
             <Link className={pathname === '/my-trips' ? 'active' : ''} href="/my-trips">
               <Icon name="bookmark" size={17} />My trips
